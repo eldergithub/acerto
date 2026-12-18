@@ -121,7 +121,6 @@ function msg(a, hist) {
   t.push('', `Pago até agora: ${brl(pago(a))} (${n} de ${P})`);
   t.push(f > 0 ? `Falta: ${brl(f)} (${Math.max(0, P - n)} parcela${P - n === 1 ? '' : 's'})` : 'Quitado! 🎉');
   if (hist && n) { t.push('', '*Histórico*'); a.pagamentos.forEach((p, i) => t.push(`${i + 1}/${P} – ${dt(p.data)} – ${brl(p.valor)}`)); }
-  t.push('', 'Acompanhe aqui:', shareUrl(a));
   return t.join('\n');
 }
 
